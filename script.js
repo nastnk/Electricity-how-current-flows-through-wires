@@ -6,47 +6,47 @@ const postsContainer = document.getElementById('postsContainer');
 const fallbackArticles = [
   {
     id: 1,
-    title: "Почему мы не улетаем в космос? Легенда о яблоке и закон Ньютона",
+    title: "Закон Ома простыми словами",
     date: "5 ноября 2026",
     isoDate: "2026-11-05",
-    text: "В 1687 году Исаак Ньютон сформулировал закон всемирного тяготения: любые два тела во Вселенной притягиваются друг к другу с силой, прямо пропорциональной их массам и обратно пропорциональной квадрату расстояния между ними. Именно благодаря огромной массе Земли мы крепко стоим на ногах, а на Луне, которая значительно легче, вес человека становится в 6 раз меньше.",
-    tags: "#гравитация #Ньютон #Земля #яблоко",
+    text: "Закон Ома связывает три главные величины: напряжение, ток и сопротивление. Представьте себе водопроводную трубу: напряжение — это давление воды, ток — это количество воды, протекающей за секунду, а сопротивление — это ширина трубы. Чем шире труба (меньше сопротивление), тем больше воды (тока) пройдет через нее. Формула проста: I = U / R.",
+    tags: "#законОма #напряжение #ток",
     likes: 0
   },
   {
     id: 2,
-    title: "Что такое невесомость на самом деле?",
+    title: "Почему провода греются? Закон Джоуля — Ленца",
     date: "8 ноября 2026",
     isoDate: "2026-11-08",
-    text: "Многие думают, что на высоте Международной космической станции (около 400 км) нет гравитации. На самом деле притяжение Земли там ослабевает всего на 10%! Космонавты находятся в состоянии постоянного свободного падения на планету, но станция движется по орбите с первой космической скоростью (около 7,9 км/с) и всё время «промахивается» мимо Земли.",
-    tags: "#космос #невесомость #МКС #орбита",
+    text: "Вы когда-нибудь замечали, что блок питания ноутбука или зарядка телефона нагреваются? Это работает закон Джоуля-Ленца. Когда электрический ток проходит через проводник с сопротивлением, часть энергии тратится на нагрев. Именно поэтому нельзя включать в один удлинитель много мощных приборов (например, обогреватель и микроволновку) — провода могут перегреться и расплавиться, что приведет к короткому замыканию.",
+    tags: "#ДжоульЛенц #нагрев #безопасность",
     likes: 0
   },
   {
     id: 3,
-    title: "Приливы и отливы: как Луна управляет океанами Земли",
+    title: "Как на самом деле движутся электроны в проводе?",
     date: "12 ноября 2026",
     isoDate: "2026-11-12",
-    text: "Гравитационное поле Луны притягивает сторону Земли, обращённую к ней, сильнее, чем противоположную. Из-за этой разницы сил водная оболочка нашей планеты слегка вытягивается в эллипс, образуя два приливных горба. По мере вращения Земли вокруг своей оси побережья проходят через эти зоны, вызывая регулярные приливы и отливы.",
-    tags: "#Луна #приливы #физика #океан",
+    text: "Многие думают, что после нажатия выключателя электроны мчатся по медному проводу со скоростью света. На самом деле их направленная скорость (скорость дрейфа) составляет всего доли миллиметра в секунду! Свет загорается мгновенно потому, что по всей длине провода почти со скоростью света распространяется само электрическое поле, которое одновременно толкает все свободные электроны в цепи.",
+    tags: "#электроны #ток #проводник #физика",
     likes: 0
   },
   {
     id: 4,
-    title: "Искривление пространства-времени: взгляд Альберта Эйнштейна",
+    title: "Постоянный и переменный ток: спор Эдисона и Теслы",
     date: "18 ноября 2026",
     isoDate: "2026-11-18",
-    text: "В 1915 году общая теория относительности перевернула представление о тяготении. Эйнштейн показал, что гравитация — это не невидимая нить между телами, а геометрическое искривление четырёхмерного пространства-времени под действием массы. Планеты вращаются вокруг Солнца так же, как шарик катится по воронке на натянутой ткани вокруг тяжёлого шара.",
-    tags: "#Эйнштейн #ОТО #пространство #время",
+    text: "В батарейках и аккумуляторах течёт постоянный ток (DC) — электроны движутся строго в одном направлении. А в наших розетках течёт переменный ток (AC), который меняет направление 50 раз в секунду (частота 50 Гц). Никола Тесла доказал, что переменный ток гораздо выгоднее передавать на большие расстояния через трансформаторы без огромных потерь на нагрев проводов.",
+    tags: "#Тесла #Эдисон #переменныйток #розетка",
     likes: 0
   },
   {
     id: 5,
-    title: "Чёрные дыры и горизонт событий: ловушка для света",
+    title: "Зачем в щитке нужны автоматы и УЗО?",
     date: "25 ноября 2026",
     isoDate: "2026-11-25",
-    text: "Когда массивная звезда сжимается до критически малых размеров, гравитация вблизи неё становится настолько чудовищной, что вторая космическая скорость превышает скорость света (300 000 км/с). Граница, за которой ничто не может вырваться наружу, называется горизонтом событий, а в центре скрывается сингулярность с бесконечной плотностью.",
-    tags: "#черныедыры #астрофизика #космос #гравитация",
+    text: "Автоматический выключатель защищает проводку от перегрузки и короткого замыкания: если ток резко вырастет, электромагнитный или тепловой расцепитель за доли секунды разомкнёт цепь. А устройство защитного отключения (УЗО) следит за утечкой тока: если человек случайно коснётся повреждённого провода, УЗО заметит разницу токов и мгновенно обесточит квартиру.",
+    tags: "#электрика #безопасность #УЗО #физикавбыту",
     likes: 0
   }
 ];
@@ -72,7 +72,7 @@ function renderArticles(articlesArray) {
       <button class="readmore-btn" type="button">Читать далее</button>
       <footer>
         <span>${article.tags}</span>
-        <button class="likebtn" type="button" data-id="${article.id}">❤️ <span class="likecount">${article.likes || 0}</span></button>
+        <button class="likebtn" type="button" data-id="${article.id}">⚡ <span class="likecount">${article.likes || 0}</span></button>
       </footer>
     `;
 
@@ -80,7 +80,6 @@ function renderArticles(articlesArray) {
   });
 }
 
-// Функция загрузки статей (с сервера SQLite или из памяти браузера на GitHub Pages)
 async function loadArticlesFromServer() {
   try {
     const response = await fetch('/api/posts');
@@ -89,16 +88,14 @@ async function loadArticlesFromServer() {
     isLocalMode = false;
   } catch (error) {
     isLocalMode = true;
-    const saved = localStorage.getItem('gravityArticles');
+    const saved = localStorage.getItem('electricityArticles');
     allArticles = saved ? JSON.parse(saved) : fallbackArticles;
   }
   renderArticles(allArticles);
 }
 
-// Запускаем загрузку сразу при открытии страницы
 loadArticlesFromServer();
 
-// Живой поиск по заголовку, тексту и тегам
 const searchInput = document.getElementById('searchInput');
 if (searchInput) {
   searchInput.addEventListener('input', function(event) {
@@ -113,7 +110,6 @@ if (searchInput) {
   });
 }
 
-// Переключение светлой и тёмной темы
 const themeButton = document.getElementById('themeBtn');
 if (themeButton) {
   themeButton.addEventListener('click', function() {
@@ -126,7 +122,6 @@ if (themeButton) {
   });
 }
 
-// Делегирование кликов для кнопок лайков и «Читать далее»
 postsContainer.addEventListener('click', async function(event) {
   const likeBtn = event.target.closest('.likebtn');
   if (likeBtn) {
@@ -135,14 +130,14 @@ postsContainer.addEventListener('click', async function(event) {
     let currentLikes = parseInt(countSpan.textContent);
     currentLikes++;
     countSpan.textContent = currentLikes;
-    likeBtn.style.backgroundColor = '#e74c3c';
-    likeBtn.style.color = 'white';
+    likeBtn.style.backgroundColor = '#ffd700';
+    likeBtn.style.color = '#1a1a24';
 
     const articleObj = allArticles.find(a => a.id == postId);
     if (articleObj) articleObj.likes = currentLikes;
 
     if (isLocalMode) {
-      localStorage.setItem('gravityArticles', JSON.stringify(allArticles));
+      localStorage.setItem('electricityArticles', JSON.stringify(allArticles));
     } else if (postId) {
       await fetch(`/api/posts/${postId}/like`, { method: 'PATCH' });
     }
@@ -157,7 +152,6 @@ postsContainer.addEventListener('click', async function(event) {
   }
 });
 
-// Добавление новой статьи через форму
 const addForm = document.getElementById('addArticleForm');
 const postTitleInput = document.getElementById('postTitle');
 const postTextInput = document.getElementById('postText');
@@ -168,7 +162,7 @@ addForm.addEventListener('submit', async function(event) {
 
   const titleValue = postTitleInput.value.trim();
   const textValue = postTextInput.value.trim();
-  const tagsValue = postTagsInput.value.trim() || '#гравитация';
+  const tagsValue = postTagsInput.value.trim() || '#электричество';
 
   if (titleValue.length < 5 || textValue.length < 10) {
     alert('Пожалуйста, заполните заголовок (от 5 симв.) и текст (от 10 симв.)!');
@@ -190,7 +184,7 @@ addForm.addEventListener('submit', async function(event) {
   if (isLocalMode) {
     const newPost = { id: Date.now(), ...articleData, likes: 0 };
     allArticles.unshift(newPost);
-    localStorage.setItem('gravityArticles', JSON.stringify(allArticles));
+    localStorage.setItem('electricityArticles', JSON.stringify(allArticles));
     renderArticles(allArticles);
     addForm.reset();
     return;

@@ -1,0 +1,294 @@
+/* 1. Глобальный сброс и включение border-box */
+*, *::before, *::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* Теперь отступы сжимаются внутрь и не раздувают блоки */
+}
+
+/* 2. Общие стили для всей страницы */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    background-color: #1a1a24;
+    color: #d1d1d1;
+}
+
+/* 3. Стили для шапки сайта */
+header {
+    background-color: #222230;
+    color: #ffffff;
+    padding: 20px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 3px solid #ffd700;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    color: #ffd700;
+    letter-spacing: 1px;
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+}
+
+.logo-block .subtitle {
+    color: #4da6ff;
+    font-size: 0.95rem;
+    margin-top: 2px;
+}
+
+/* Главное меню */
+nav ul {
+    list-style: none;
+    /* Меню тоже становится флекс-контейнером */
+    display: flex; 
+    align-items: center;
+    gap: 25px; /* Автоматический зазор между пунктами меню */
+}
+
+nav ul li a {
+    color: #4da6ff;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: #ffd700; /* цвет при наведении курсора */
+}
+
+
+/* 4. Основной контейнер содержимого */
+main {
+    max-width: 1150px;
+    margin: 40px auto;
+    padding: 0 20px;
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+/* Основная колонка со статьями */
+main section {
+    flex: 7; /* Занимает 7 частей из 10 (или примерно 70% ширины) */
+}
+
+/* Раздел со статьями */
+section h2 {
+    font-size: 1.8rem;
+    color: #ffffff;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #333344;
+    padding-bottom: 10px;
+}
+
+/* Карточка отдельной статьи */
+article {
+    background-color: #222230;
+    padding: 25px;
+    margin-bottom: 30px;
+    border-radius: 8px;
+    border-left: 4px solid #ffd700;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+article header {
+    background: transparent;
+    border: none;
+    padding: 0;
+    display: block;
+}
+
+/* Шапка внутри статьи (заголовок и дата) */
+article header h3 {
+    font-size: 1.45rem;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+article header p {
+    font-size: 0.9rem;
+    color: #888899;
+    font-style: italic;
+    margin-bottom: 15px;
+}
+
+/* Текст статьи */
+article p {
+    color: #b8b8c8;               /* Чуть более мягкий цвет для основного чтения */
+    margin-bottom: 15px;          /* Отступ до подвала статьи */
+}
+
+/* Подвал внутри статьи (теги) */
+article footer {
+    background: transparent;
+    border: none;
+    border-top: 1px dashed #3a3a4d;
+    padding: 15px 0 0 0;
+    margin-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9rem;
+    color: #4da6ff;
+    font-weight: bold;
+}
+
+/* --- ПРАВАЯ КОЛОНКА: БОКОВАЯ ПАНЕЛЬ --- */
+main aside {
+    flex: 3;
+    background-color: #222230;
+    padding: 25px;
+    border-radius: 8px;
+    border-left: 4px solid #4da6ff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+aside h3 {
+    color: #ffd700;
+    margin-bottom: 10px;
+}
+
+aside h3:not(:first-child) {
+    margin-top: 25px; /* Отступ перед вторым заголовком в сайдбаре */
+}
+
+aside p {
+    font-size: 0.95rem;
+    color: #b8b8c8;
+    margin-bottom: 10px;
+}
+
+.article-text.short {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2; /* Ограничиваем текст всего одной строкой */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Кнопки внутри статей */
+.readmore-btn, .likebtn {
+    background-color: #2c2c3e;
+    color: #d1d1d1;
+    border: 1px solid #3f3f55;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    transition: 0.2s;
+}
+
+.readmore-btn:hover, .likebtn:hover {
+    border-color: #ffd700;
+    color: #ffd700;
+}
+
+/* Форма и поиск */
+.search-container { margin-bottom: 25px; }
+
+#searchInput, .form-group input, .form-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    font-size: 1rem;
+    background-color: #16161f;
+    color: #ffffff;
+    border: 1px solid #3a3a4d;
+    border-radius: 6px;
+    outline: none;
+    font-family: inherit;
+}
+
+#searchInput:focus, .form-group input:focus, .form-group textarea:focus {
+    border-color: #ffd700;
+}
+
+.article-form {
+    background-color: #222230;
+    padding: 25px;
+    border-radius: 8px;
+    border: 1px solid #333344;
+    margin-bottom: 30px;
+}
+
+.article-form h3 {
+    color: #ffffff;
+    margin-bottom: 15px;
+}
+
+.form-group { margin-bottom: 15px; }
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+    font-size: 0.95rem;
+}
+
+.submit-btn, .theme-btn {
+    background-color: #ffd700;
+    color: #1a1a24;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: background 0.2s;
+}
+
+.submit-btn { width: 100%; font-size: 1rem; }
+.submit-btn:hover, .theme-btn:hover { background-color: #e6c200; }
+
+/* Глобальный подвал всего сайта */
+body > footer {
+    background-color: #222230;
+    color: #888899;
+    text-align: center;
+    padding: 25px;
+    margin-top: 60px;
+    border-top: 3px solid #ffd700;
+    font-size: 0.9rem;
+}
+
+body > footer a { color: #4da6ff; text-decoration: none; }
+
+/* СВЕТЛАЯ ТЕМА */
+body.light-theme {
+    background-color: #f4f6f9;
+    color: #222230;
+}
+body.light-theme header, body.light-theme > footer {
+    background-color: #222230;
+    color: #ffffff;
+}
+body.light-theme article, body.light-theme .article-form, body.light-theme main aside {
+    background-color: #ffffff;
+    border-color: #dce1e8;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.06);
+}
+body.light-theme section h2, body.light-theme article header h3, body.light-theme aside h3, body.light-theme .article-form h3 {
+    color: #1a1a24;
+}
+body.light-theme article p, body.light-theme aside p {
+    color: #444455;
+}
+body.light-theme #searchInput, body.light-theme .form-group input, body.light-theme .form-group textarea {
+    background-color: #ffffff;
+    color: #1a1a24;
+    border-color: #cbd5e1;
+}
+body.light-theme article header {
+    background-color: transparent;
+    color: inherit;
+}
+
+/* =============================================================
+   5. АДАПТИВНОСТЬ ДЛЯ МОБИЛЬНЫХ УСТРОЙСТВ (Экраны до 768px)
+   =============================================================*/
+@media (max-width: 768px) {
+    header { flex-direction: column; text-align: center; gap: 15px; }
+    nav ul { flex-wrap: wrap; justify-content: center; gap: 15px; }
+    main { flex-direction: column; }
+    main section, main aside { flex: none; width: 100%; }
+}
